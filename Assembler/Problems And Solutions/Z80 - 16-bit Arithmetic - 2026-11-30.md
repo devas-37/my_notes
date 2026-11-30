@@ -11,13 +11,13 @@ tags:
 
 # 16-bit Arithmetic
 
-Har bir masalani mustaqil dastur sifatida yoz. Dastur ORG $0000 dan boshlansin va HALT bilan yakunlansin. Natijani debugger orqali tekshir. Sonlar unsigned, agar boshqacha ko‘rsatilmagan bo‘lsa.
+Har bir masalani mustaqil dastur sifatida yoz. Dastur ORG 0x0000 dan boshlansin va HALT bilan yakunlansin. Natijani debugger orqali tekshir. Sonlar unsigned, agar boshqacha ko‘rsatilmagan bo‘lsa.
 
 ## 1. Masala
 
 - [ ] Yechildi
 
-HL=$12FF, DE=$0001. Ikkisini qo‘sh. Natija: HL=$1300.
+HL=0x12FF, DE=0x0001. Ikkisini qo‘sh. Natija: HL=0x1300.
 
 ### Yechim
 
@@ -29,7 +29,7 @@ HL=$12FF, DE=$0001. Ikkisini qo‘sh. Natija: HL=$1300.
 
 - [ ] Yechildi
 
-HL=$0100, DE=$0001. Unsigned ayirishni bajar, boshlang‘ich Carry qiymatiga bog‘liq bo‘lmasin. Natija: HL=$00FF.
+HL=0x0100, DE=0x0001. Unsigned ayirishni bajar, boshlang‘ich Carry qiymatiga bog‘liq bo‘lmasin. Natija: HL=0x00FF.
 
 ### Yechim
 
@@ -41,7 +41,7 @@ HL=$0100, DE=$0001. Unsigned ayirishni bajar, boshlang‘ich Carry qiymatiga bog
 
 - [ ] Yechildi
 
-$4000 dan boshlab DB 200,100,50,10. Barcha unsigned byte qiymatlarni 16-bit yig‘indiga aylantir. Natija: HL=$0168.
+0x4000 dan boshlab DB 200,100,50,10. Barcha unsigned byte qiymatlarni 16-bit yig‘indiga aylantir. Natija: HL=0x0168.
 
 ### Yechim
 
@@ -53,7 +53,7 @@ $4000 dan boshlab DB 200,100,50,10. Barcha unsigned byte qiymatlarni 16-bit yig�
 
 - [ ] Yechildi
 
-HL=$FFFF, DE=$0001. Qo‘shish natijasini HL ga, overflow (Carry) qiymatini B ga 0 yoki 1 shaklida yoz. Natija: HL=$0000, B=1.
+HL=0xFFFF, DE=0x0001. Qo‘shish natijasini HL ga, overflow (Carry) qiymatini B ga 0 yoki 1 shaklida yoz. Natija: HL=0x0000, B=1.
 
 ### Yechim
 
@@ -65,7 +65,7 @@ HL=$FFFF, DE=$0001. Qo‘shish natijasini HL ga, overflow (Carry) qiymatini B ga
 
 - [ ] Yechildi
 
-$4000 va $4002 adreslarida little-endian 16-bit sonlar $1234 va $4321 joylashgan. Ularni qo‘shib $5000 ga little-endian shaklda yoz. Natija: $5000=$55, $5001=$55.
+0x4000 va 0x4002 adreslarida little-endian 16-bit sonlar 0x1234 va 0x4321 joylashgan. Ularni qo‘shib 0x5000 ga little-endian shaklda yoz. Natija: 0x5000=0x55, 0x5001=0x55.
 
 ### Yechim
 
