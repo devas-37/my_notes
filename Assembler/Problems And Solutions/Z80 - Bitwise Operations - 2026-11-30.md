@@ -11,13 +11,13 @@ tags:
 
 # Bitwise Operations
 
-Har bir masalani mustaqil dastur sifatida yoz. Dastur ORG $0000 dan boshlansin va HALT bilan yakunlansin. Natijani debugger orqali tekshir. Sonlar unsigned, agar boshqacha ko‘rsatilmagan bo‘lsa.
+Har bir masalani mustaqil dastur sifatida yoz. Dastur ORG 0x0000 dan boshlansin va HALT bilan yakunlansin. Natijani debugger orqali tekshir. Sonlar unsigned, agar boshqacha ko‘rsatilmagan bo‘lsa.
 
 ## 1. Masala
 
 - [ ] Yechildi
 
-A = $B4. A ning 0-bitini 1, 7-bitini 0 qil, boshqa bitlarni saqla. Natija: A=$35.
+A = 0xB4. A ning 0-bitini 1, 7-bitini 0 qil, boshqa bitlarni saqla. Natija: A=0x35.
 
 ### Yechim
 
@@ -29,7 +29,7 @@ A = $B4. A ning 0-bitini 1, 7-bitini 0 qil, boshqa bitlarni saqla. Natija: A=$35
 
 - [ ] Yechildi
 
-A=$A6. Faqat yuqori nibble'ni ajratib, pastki nibble o‘rniga ko‘chir. Natija: A=$0A.
+A=0xA6. Faqat yuqori nibble'ni ajratib, pastki nibble o‘rniga ko‘chir. Natija: A=0x0A.
 
 ### Yechim
 
@@ -41,7 +41,7 @@ A=$A6. Faqat yuqori nibble'ni ajratib, pastki nibble o‘rniga ko‘chir. Natija
 
 - [ ] Yechildi
 
-A=$96. Barcha bitlarni teskari qiymatga almashtir. Natija: A=$69.
+A=0x96. Barcha bitlarni teskari qiymatga almashtir. Natija: A=0x69.
 
 ### Yechim
 
@@ -53,7 +53,7 @@ A=$96. Barcha bitlarni teskari qiymatga almashtir. Natija: A=$69.
 
 - [ ] Yechildi
 
-A=$B5. A dagi 1 bitlar sonini B ga yoz. Natija: B=5.
+A=0xB5. A dagi 1 bitlar sonini B ga yoz. Natija: B=5.
 
 ### Yechim
 
@@ -65,7 +65,7 @@ A=$B5. A dagi 1 bitlar sonini B ga yoz. Natija: B=5.
 
 - [ ] Yechildi
 
-$4000 dan boshlab DB $81,$02,$FF,$40,$00. 7-biti 1 bo‘lgan elementlar sonini C ga yoz. Natija: C=2.
+0x4000 dan boshlab DB 0x81,0x02,0xFF,0x40,0x00. 7-biti 1 bo‘lgan elementlar sonini C ga yoz. Natija: C=2.
 
 ### Yechim
 
