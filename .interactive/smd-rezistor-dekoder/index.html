@@ -1,0 +1,68 @@
+<ui-card title="SMD rezistor — interaktiv dekoder">
+<ui-stack gap="3">
+<ui-text muted>Kodni quyidagi tugmalar bilan kiriting. Natija darhol yangilanadi.</ui-text>
+<svg viewBox="0 0 320 76" width="280" height="76" role="img" aria-label="SMD rezistor korpusidagi kod">
+<rect x="25" y="12" width="270" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="2"></rect>
+<rect x="25" y="12" width="42" height="52" fill="currentColor" opacity="0.25"></rect>
+<rect x="253" y="12" width="42" height="52" fill="currentColor" opacity="0.25"></rect>
+<text id="chip" x="160" y="46" text-anchor="middle" fill="currentColor" font-size="24">103</text>
+</svg>
+<ui-title id="result" aria-live="polite">10 kΩ</ui-title>
+<ui-text id="ohms"></ui-text>
+<ui-text id="method"></ui-text>
+<ui-divider></ui-divider>
+<ui-col gap="1">
+<ui-row gap="1"><ui-button size="sm" data-key="1">1</ui-button><ui-button size="sm" data-key="2">2</ui-button><ui-button size="sm" data-key="3">3</ui-button><ui-button size="sm" data-key="4">4</ui-button><ui-button size="sm" data-key="5">5</ui-button></ui-row><ui-row gap="1"><ui-button size="sm" data-key="6">6</ui-button><ui-button size="sm" data-key="7">7</ui-button><ui-button size="sm" data-key="8">8</ui-button><ui-button size="sm" data-key="9">9</ui-button><ui-button size="sm" data-key="0">0</ui-button></ui-row><ui-row gap="1"><ui-button size="sm" data-key="R">R</ui-button><ui-button size="sm" data-key="X">X</ui-button><ui-button size="sm" data-key="Y">Y</ui-button><ui-button size="sm" data-key="Z">Z</ui-button></ui-row><ui-row gap="1"><ui-button size="sm" data-key="A">A</ui-button><ui-button size="sm" data-key="B">B</ui-button><ui-button size="sm" data-key="C">C</ui-button><ui-button size="sm" data-key="D">D</ui-button><ui-button size="sm" data-key="E">E</ui-button><ui-button size="sm" data-key="F">F</ui-button></ui-row>
+</ui-col>
+<ui-row><ui-button id="back" variant="secondary">⌫ O‘chirish</ui-button><ui-button id="clear" variant="secondary">Tozalash</ui-button></ui-row>
+<ui-text muted size="sm">R — o‘nlik nuqta. EIA-96: ikki raqam (01–96) va A–F, X, Y yoki Z. Ko‘pi bilan 5 belgi.</ui-text>
+<ui-title>Tezkor misollar</ui-title>
+<ui-row gap="1"><ui-button size="sm" data-preset="103">103</ui-button><ui-button size="sm" data-preset="100">100</ui-button><ui-button size="sm" data-preset="472">472</ui-button><ui-button size="sm" data-preset="1002">1002</ui-button><ui-button size="sm" data-preset="4R7">4R7</ui-button><ui-button size="sm" data-preset="R010">R010</ui-button><ui-button size="sm" data-preset="01C">01C</ui-button><ui-button size="sm" data-preset="96B">96B</ui-button><ui-button size="sm" data-preset="000">000</ui-button></ui-row>
+<ui-text muted size="sm">Faqat nominal qarshilik hisoblanadi. Tolerans, quvvat, kuchlanish va ishlab chiqaruvchiga xos kodlar datasheetdan aniqlanadi.</ui-text>
+</ui-stack>
+</ui-card>
+<script>
+(function(){
+const e96=[100,102,105,107,110,113,115,118,121,124,127,130,133,137,140,143,147,150,154,158,162,165,169,174,178,182,187,191,196,200,205,210,215,221,226,232,237,243,249,255,261,267,274,280,287,294,301,309,316,324,332,340,348,357,365,374,383,392,402,412,422,432,442,453,464,475,487,499,511,523,536,549,562,576,590,604,619,634,649,665,681,698,715,732,750,768,787,806,825,845,866,887,909,931,953,976];
+const multipliers={Z:0.001,Y:0.01,X:0.1,A:1,B:10,C:100,D:1000,E:10000,F:100000};
+let code="103";
+const get=id=>document.getElementById(id);
+const num=n=>Number(n.toPrecision(12)).toLocaleString("en-US",{maximumFractionDigits:9});
+function show(){
+ get("chip").textContent=code||"—";
+ let value, method;
+ if(!code){ get("result").textContent="Kodni kiriting";get("ohms").textContent="";get("method").textContent="Masalan: 103 → 10 kΩ";return; }
+ if(/^0{1,4}$/.test(code)){ value=0;method="0 Ω jumper: plata yo‘llarini bog‘lovchi ko‘prik. Haqiqiy qarshiligi juda kichik; tok chegarasi mavjud."; }
+ else if(/^\d{3,4}$/.test(code)){
+  const base=Number(code.slice(0,-1)),exp=Number(code.slice(-1));
+  value=base*Math.pow(10,exp);
+  method=code.length+" raqamli kod: "+base+" × 10^"+exp+" Ω.";
+ } else if(/^(?:\d+R\d*|R\d+)$/.test(code)){
+  value=Number(code.replace("R","."));
+  method="R o‘nlik nuqta o‘rnida: "+code+" = "+num(value)+" Ω.";
+ } else if(/^\d{2}[A-FXYZ]$/.test(code)){
+  const index=Number(code.slice(0,2));
+  if(index>=1&&index<=96){
+   const base=e96[index-1],mult=multipliers[code[2]];
+   value=base*mult;
+   method="EIA-96: "+code.slice(0,2)+" → "+base+"; "+code[2]+" → ×"+num(mult)+". "+base+" × "+num(mult)+" Ω.";
+  }
+ }
+ if(value===undefined||!Number.isFinite(value)){
+  get("result").textContent="Kod to‘liq emas yoki tanilmadi";
+  get("ohms").textContent="";
+  get("method").textContent="3 yoki 4 raqam, R yozuvi yoxud EIA-96 (01–96 + A–F/X/Y/Z) kiriting. Maxsus kodlar qo‘llanmaydi.";return;
+ }
+ const unit=value>=1e6?"MΩ":value>=1e3?"kΩ":"Ω";
+ const scaled=value/(unit==="MΩ"?1e6:unit==="kΩ"?1e3:1);
+ get("result").textContent=code+" = "+num(scaled)+" "+unit;
+ get("ohms").textContent="Qarshilik: "+num(value)+" Ω";
+ get("method").textContent=method;
+}
+document.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{if(code.length<5){code+=b.getAttribute("data-key");show();}}));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>{code=b.getAttribute("data-preset");show();}));
+get("back").addEventListener("click",()=>{code=code.slice(0,-1);show();});
+get("clear").addEventListener("click",()=>{code="";show();});
+show();
+})();
+</script>

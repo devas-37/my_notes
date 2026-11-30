@@ -33,6 +33,8 @@ Ushbu bo‘limda quyidagi exchange, block transfer va search group instructionla
 
 Bitlar chapdan o‘ngga bit 7 dan bit 0 gacha, byte lar esa yuqoridan pastga ketma-ket berilgan. Har bir qatordagi birinchi qiymat — byte tartib raqami, oxirgi qiymat — hex code.
 
+> Condition Bits Affected bo‘limlarida hujjatlashtirilgan oltita flag tavsiflanadi. X va Y (undocumented flaglar) alohida ko‘rsatilmagan.
+
 ## EX DE, HL
 
 ### Operation
@@ -48,9 +50,7 @@ Bitlar chapdan o‘ngga bit 7 dan bit 0 gacha, byte lar esa yuqoridan pastga ket
 `DE, HL`
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `0` | `1` | `1` | `EB` |
 
 ### Description
@@ -64,9 +64,7 @@ Hech biri o‘zgarmaydi.
 ### Timing
 
 | M Cycles | T States | 4 MHz E.T. (µs) |
-
 | -------- | -------- | --------------- |
-
 | 1        | 4        | 1.00            |
 
 ### Misol
@@ -88,9 +86,7 @@ DE register pairda 2822h va HL register pairda 499Ah bo‘lsa, `EX DE, HL` bajar
 `AF, AF′`
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `0` | `0` | `0` | `0` | `1` | `0` | `0` | `0` | `08` |
 
 ### Description
@@ -104,9 +100,7 @@ F va F′ registerlari o‘zaro almashtiriladi; faol flaglar qiymati o‘zgarish
 ### Timing
 
 | M Cycles | T States | 4 MHz E.T. (µs) |
-
 | -------- | -------- | --------------- |
-
 | 1        | 4        | 1.00            |
 
 ### Misol
@@ -128,9 +122,7 @@ AF register pairda 9900h va AF′ register pairda 5944h bo‘lsa, `EX AF, AF′`
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `0` | `1` | `1` | `0` | `0` | `1` | `D9` |
 
 ### Description
@@ -144,9 +136,7 @@ Hech biri o‘zgarmaydi.
 ### Timing
 
 | M Cycles | T States | 4 MHz E.T. (µs) |
-
 | -------- | -------- | --------------- |
-
 | 1        | 4        | 1.00            |
 
 ### Misol
@@ -154,19 +144,12 @@ Hech biri o‘zgarmaydi.
 BC, DE va HL register pairlarda mos ravishda 445Ah, 3DA2h va 8859h, BC′, DE′ va HL′ register pairlarda esa mos ravishda 0988h, 9300h va 00E7h bo‘lsin. `EXX` bajarilgach, qiymatlar quyidagicha bo‘ladi:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `BC`  | `0988h` |
-
 | `DE`  | `9300h` |
-
 | `HL`  | `00E7h` |
-
 | `BC′` | `445Ah` |
-
 | `DE′` | `3DA2h` |
-
 | `HL′` | `8859h` |
 
 ## EX (SP), HL
@@ -184,9 +167,7 @@ BC, DE va HL register pairlarda mos ravishda 445Ah, 3DA2h va 8859h, BC′, DE′
 `(SP), HL`
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `0` | `0` | `1` | `1` | `E3` |
 
 ### Description
@@ -200,9 +181,7 @@ Hech biri o‘zgarmaydi.
 ### Timing
 
 | M Cycles | T States           | 4 MHz E.T. (µs) |
-
 | -------- | ------------------ | --------------- |
-
 | 5        | 19 (4, 3, 4, 3, 5) | 4.75            |
 
 ### Misol
@@ -224,11 +203,8 @@ HL register pairda 7012h, SP register pairda 8856h, 8856h memory locationda 11h 
 `(SP), IX`
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `0` | `1` | `1` | `1` | `0` | `1` | `DD` |
-
 | 2   | `1` | `1` | `1` | `0` | `0` | `0` | `1` | `1` | `E3` |
 
 ### Description
@@ -242,9 +218,7 @@ Hech biri o‘zgarmaydi.
 ### Timing
 
 | M Cycles | T States              | 4 MHz E.T. (µs) |
-
 | -------- | --------------------- | --------------- |
-
 | 6        | 23 (4, 4, 3, 4, 3, 5) | 5.75            |
 
 ### Misol
@@ -266,11 +240,8 @@ Index Register IX da 3988h, SP register pairda 0100h, 0100h memory locationda 90
 `(SP), IY`
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `1` | `1` | `1` | `0` | `1` | `FD` |
-
 | 2   | `1` | `1` | `1` | `0` | `0` | `0` | `1` | `1` | `E3` |
 
 ### Description
@@ -284,9 +255,7 @@ Hech biri o‘zgarmaydi.
 ### Timing
 
 | M Cycles | T States              | 4 MHz E.T. (µs) |
-
 | -------- | --------------------- | --------------- |
-
 | 6        | 23 (4, 4, 3, 4, 3, 5) | 5.75            |
 
 ### Misol
@@ -308,11 +277,8 @@ Index Register IY da 3988h, SP register pairda 0100h, 0100h memory locationda 90
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `0` | `0` | `0` | `0` | `0` | `A0` |
 
 ### Description
@@ -326,9 +292,7 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘
 ### Timing
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -336,17 +300,11 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘
 HL register pairda 1111h, 1111h memory locationda 88h, DE register pairda 2222h, 2222h memory locationda 66h va BC register pairda 7h bo‘lsin. `LDI` bajarilgach, register pairlar va memory addresslardagi qiymatlar quyidagicha bo‘ladi:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `HL`      | `1112h` |
-
 | `(1111h)` | `88h`   |
-
 | `DE`      | `2223h` |
-
 | `(2222h)` | `88h`   |
-
 | `BC`      | `6h`    |
 
 ## LDIR
@@ -364,11 +322,8 @@ HL register pairda 1111h, 1111h memory locationda 88h, DE register pairda 2222h,
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `1` | `0` | `0` | `0` | `0` | `B0` |
 
 ### Description
@@ -384,17 +339,13 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘
 Kamaytirilgan BC ≠ 0 bo‘lganda:
 
 | M Cycles | T States           | 4 MHz E.T. (µs) |
-
 | -------- | ------------------ | --------------- |
-
 | 5        | 21 (4, 4, 3, 5, 5) | 5.25            |
 
 Kamaytirilgan BC = 0 bo‘lganda:
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -402,42 +353,29 @@ Kamaytirilgan BC = 0 bo‘lganda:
 HL register pairning boshlang‘ich qiymati 1111h, DE register pairniki 2222h, BC register pairniki esa 0003h deb berilgan. Memory locationlardagi boshlang‘ich ma’lumotlar:
 
 | Source address | Qiymat | Destination address | Qiymat |
-
 | --- | --- | --- | --- |
-
 | `(1111h)` | `88h` | `(2222h)` | `66h` |
-
 | `(1112h)` | `36h` | `(2223h)` | `59h` |
-
 | `(1113h)` | `A5h` | `(2224h)` | `C5h` |
 
 `LDIR` bajarilgach, register pairlar va memory locationlardagi qiymatlar:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `HL` | `1114h` |
-
 | `DE` | `2225h` |
-
 | `BC` | `0000h` |
-
 | Source address | Qiymat | Destination address | Qiymat |
-
 | --- | --- | --- | --- |
-
 | `(1111h)` | `88h` | `(2222h)` | `88h` |
-
 | `(1112h)` | `36h` | `(2223h)` | `36h` |
-
 | `(1113h)` | `A5h` | `(2224h)` | `A5h` |
 
 ## LDD
 
 ### Operation
 
-`(DE) ← (HL), DE ← DE – 1, HL ← HL– 1, BC ← BC– 1`
+`(DE) ← (HL), DE ← DE – 1, HL ← HL – 1, BC ← BC – 1`
 
 ### Op Code
 
@@ -448,11 +386,8 @@ HL register pairning boshlang‘ich qiymati 1111h, DE register pairniki 2222h, B
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `0` | `1` | `0` | `0` | `0` | `A8` |
 
 ### Description
@@ -466,9 +401,7 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘
 ### Timing
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -476,17 +409,11 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘
 HL register pairda 1111h, 1111h memory locationda 88h, DE register pairda 2222h, 2222h memory locationda 66h va BC register pairda 7h bo‘lsin. `LDD` bajarilgach, register pairlar va memory addresslardagi qiymatlar quyidagicha bo‘ladi:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `HL`      | `1110h` |
-
 | `(1111h)` | `88h`   |
-
 | `DE`      | `2221h` |
-
 | `(2222h)` | `88h`   |
-
 | `BC`      | `6h`    |
 
 ## LDDR
@@ -504,11 +431,8 @@ HL register pairda 1111h, 1111h memory locationda 88h, DE register pairda 2222h,
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `1` | `1` | `0` | `0` | `0` | `B8` |
 
 ### Description
@@ -524,17 +448,13 @@ S o‘zgarmaydi. Z o‘zgarmaydi. H reset qilinadi. P/V kamaytirilgan BC ≠ 0 b
 Kamaytirilgan BC ≠ 0 bo‘lganda:
 
 | M Cycles | T States           | 4 MHz E.T. (µs) |
-
 | -------- | ------------------ | --------------- |
-
 | 5        | 21 (4, 4, 3, 5, 5) | 5.25            |
 
 Kamaytirilgan BC = 0 bo‘lganda:
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -542,42 +462,29 @@ Kamaytirilgan BC = 0 bo‘lganda:
 HL register pairda 1114h, DE register pairda 2225h va BC register pairda 0003h bo‘lsin. Memory locationlardagi boshlang‘ich ma’lumotlar:
 
 | Source address | Qiymat | Destination address | Qiymat |
-
 | --- | --- | --- | --- |
-
 | `(1114h)` | `A5h` | `(2225h)` | `C5h` |
-
 | `(1113h)` | `36h` | `(2224h)` | `59h` |
-
 | `(1112h)` | `88h` | `(2223h)` | `66h` |
 
 `LDDR` bajarilgach, register pairlar va memory locationlardagi qiymatlar:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `HL` | `1111h` |
-
 | `DE` | `2222h` |
-
 | `BC` | `0000h` |
-
 | Source address | Qiymat | Destination address | Qiymat |
-
 | --- | --- | --- | --- |
-
 | `(1114h)` | `A5h` | `(2225h)` | `A5h` |
-
 | `(1113h)` | `36h` | `(2224h)` | `36h` |
-
 | `(1112h)` | `88h` | `(2223h)` | `88h` |
 
 ## CPI
 
 ### Operation
 
-`A – (HL), HL ← HL +1, BC ← BC – 1`
+`A – (HL) → flags, HL ← HL + 1, BC ← BC – 1`
 
 ### Op Code
 
@@ -588,11 +495,8 @@ HL register pairda 1114h, DE register pairda 2225h va BC register pairda 0003h b
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `0` | `0` | `0` | `0` | `1` | `A1` |
 
 ### Description
@@ -601,14 +505,12 @@ HL register ko‘rsatgan memory location tarkibi Accumulator tarkibi bilan taqqo
 
 ### Condition Bits Affected
 
-8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Bit 4 dan borrow bo‘lsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
+8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Pastki 4 bitdan ayirishda bit 4 dan borrow olinsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
 
 ### Timing
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -630,11 +532,8 @@ HL register pairda 1111h, 1111h memory locationda 3Bh, Accumulatorda 3Bh va Byte
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `1` | `0` | `0` | `0` | `1` | `B1` |
 
 ### Description
@@ -643,24 +542,20 @@ HL register pair ko‘rsatgan memory location tarkibi Accumulator tarkibi bilan 
 
 ### Condition Bits Affected
 
-8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Bit 4 dan borrow bo‘lsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
+8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Pastki 4 bitdan ayirishda bit 4 dan borrow olinsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
 
 ### Timing
 
 Kamaytirilgan BC ≠ 0 va Z = 0 bo‘lganda:
 
 | M Cycles | T States           | 4 MHz E.T. (µs) |
-
 | -------- | ------------------ | --------------- |
-
 | 5        | 21 (4, 4, 3, 5, 5) | 5.25            |
 
 Kamaytirilgan BC = 0 yoki Z = 1 bo‘lganda:
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -668,13 +563,9 @@ Kamaytirilgan BC = 0 yoki Z = 1 bo‘lganda:
 HL register pairda 1111h, Accumulatorda F3h va Byte Counterda 0007h bo‘lsin. Memory locationlardagi ma’lumotlar:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `(1111h)` | `52h` |
-
 | `(1112h)` | `00h` |
-
 | `(1113h)` | `F3h` |
 
 `CPIR` bajarilgach, HL register pairda 1114h, Byte Counterda 0004h bo‘ladi; F registerdagi P/V va Z flaglar set qilinadi.
@@ -683,7 +574,7 @@ HL register pairda 1111h, Accumulatorda F3h va Byte Counterda 0007h bo‘lsin. M
 
 ### Operation
 
-`A – (HL), HL ← HL – 1, BC ← BC – 1`
+`A – (HL) → flags, HL ← HL – 1, BC ← BC – 1`
 
 ### Op Code
 
@@ -694,11 +585,8 @@ HL register pairda 1111h, Accumulatorda F3h va Byte Counterda 0007h bo‘lsin. M
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `0` | `1` | `0` | `0` | `1` | `A9` |
 
 ### Description
@@ -707,14 +595,12 @@ HL register pair ko‘rsatgan memory location tarkibi Accumulator tarkibi bilan 
 
 ### Condition Bits Affected
 
-8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Bit 4 dan borrow bo‘lsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
+8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Pastki 4 bitdan ayirishda bit 4 dan borrow olinsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
 
 ### Timing
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -736,11 +622,8 @@ HL register pairda 1111h, 1111h memory locationda 3Bh, Accumulatorda 3Bh va Byte
 Yo‘q.
 
 | Byte | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | Hex / Operand |
-
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-
 | 1   | `1` | `1` | `1` | `0` | `1` | `1` | `0` | `1` | `ED` |
-
 | 2   | `1` | `0` | `1` | `1` | `1` | `0` | `0` | `1` | `B9` |
 
 ### Description
@@ -749,24 +632,20 @@ HL register pair ko‘rsatgan memory location tarkibi Accumulator tarkibi bilan 
 
 ### Condition Bits Affected
 
-8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Bit 4 dan borrow bo‘lsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
+8-bit A – (HL) natijasining 7-biti 1 bo‘lsa, S set qilinadi; aks holda reset qilinadi. A tekshirilgan bytega teng bo‘lsa, Z set qilinadi; aks holda reset qilinadi. Pastki 4 bitdan ayirishda bit 4 dan borrow olinsa, H set qilinadi; aks holda reset qilinadi. Kamaytirilgan BC ≠ 0 bo‘lsa, P/V set qilinadi; aks holda reset qilinadi. N set qilinadi. C o‘zgarmaydi.
 
 ### Timing
 
 Kamaytirilgan BC ≠ 0 va Z = 0 bo‘lganda:
 
 | M Cycles | T States           | 4 MHz E.T. (µs) |
-
 | -------- | ------------------ | --------------- |
-
 | 5        | 21 (4, 4, 3, 5, 5) | 5.25            |
 
 Kamaytirilgan BC = 0 yoki Z = 1 bo‘lganda:
 
 | M Cycles | T States        | 4 MHz E.T. (µs) |
-
 | -------- | --------------- | --------------- |
-
 | 4        | 16 (4, 4, 3, 5) | 4.00            |
 
 ### Misol
@@ -774,14 +653,20 @@ Kamaytirilgan BC = 0 yoki Z = 1 bo‘lganda:
 HL register pairda 1118h, Accumulatorda F3h va Byte Counterda 0007h bo‘lsin. Memory locationlardagi ma’lumotlar:
 
 | Register / Address | Qiymat |
-
 | --- | --- |
-
 | `(1118h)` | `52h` |
-
 | `(1117h)` | `00h` |
-
 | `(1116h)` | `F3h` |
 
 `CPDR` bajarilgach, HL register pairda 1115h, Byte Counterda 0004h bo‘ladi; F registerdagi P/V va Z flaglar set qilinadi.
 
+
+
+## Amaliy eslatmalar
+
+- `EXX` AF ni almashtirmaydi. `EX AF, AF'` alohida bajariladi.
+- `EX (SP), rr` SP qiymatini o‘zgartirmaydi.
+- `LDIR` va `LDDR` uchun BC = 0 boshlang‘ich qiymati 65536 byte ko‘chirishni anglatadi, nol byte emas.
+- Overlapping memory bloklarida destination source dan yuqorida bo‘lsa, orqadan ko‘chirish (`LDDR`) kerak; destination pastda bo‘lsa, oldindan ko‘chirish (`LDIR`) mos keladi. Bunda pointerlar tegishli boshlang‘ich yoki oxirgi bytega o‘rnatiladi.
+- `CPIR` topgan byte manzili HL − 1, `CPDR` topgan byte manzili HL + 1 (Z = 1 bo‘lganda). BC = 0 va Z = 1 bir vaqtda bo‘lishi mumkin: oxirgi byte mos kelgan.
+- `CPI`, `CPD`, `CPIR`, `CPDR` A registerini va tekshirilayotgan memory byte qiymatini o‘zgartirmaydi. C flag saqlanadi; P/V signed overflow emas, qolgan counter holatini bildiradi.

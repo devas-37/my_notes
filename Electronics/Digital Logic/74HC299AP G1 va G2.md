@@ -1,6 +1,10 @@
 ---
 name: 74HC299AP — G1 va G2 pinlari
-tags: [electronics, shift-register, 74hc299]
+tags:
+  - electronics
+  - shift-register
+  - 74hc299
+deleted: true
 ---
 
 # 74HC299AP: G1 va G2 nima qiladi?
