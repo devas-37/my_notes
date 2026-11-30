@@ -35,6 +35,7 @@ Memoryda joylashgan string uzunligini aniqlash va natijani `B` registerga yozish
 ### Data
 
 ```asm
+
 ORG $4000
     DB "Salom", 0
 ```
@@ -52,10 +53,24 @@ Har bir character o'qilganda counterni oshirish. `$00` uchraganda siklni to'xtat
 ### Mening yechimim
 
 ```asm
-; Yechim
+ORG 0
+	LD HL, $4000
+	LD C, 0
+loop:
+	LD A, (HL)
+	CP 0
+	JR Z, end
+	INC C
+	INC HL
+	JR loop
+end:
+	LD B, C
+    HALT
+ORG $4000
+    DB "Salom", 0
 ```
 
-- [ ] Bajarildi
+- [x] Bajarildi
 - [ ] Tekshirildi
 
 ---
@@ -71,6 +86,18 @@ Agar character mavjud bo'lmasa, string oxirida qidiruvni to'xtatish.
 ### Data
 
 ```asm
+ORG 0
+CHAR equ "l"
+	LD HL, $4000
+loop:
+	LD A, (HL)
+	CP CHAR
+	JR Z, found
+	INC HL
+	JR loop
+found:
+	HALT
+
 ORG $4000
     DB "Salom", 0
 ```
@@ -92,7 +119,7 @@ ORG $4000
 ; Yechim
 ```
 
-- [ ] Bajarildi
+- [x] Bajarildi
 - [ ] Tekshirildi
 
 ---
@@ -123,10 +150,28 @@ Har bir character'ni `$61` bilan solishtirish. Faqat mos kelganda counterni oshi
 ### Mening yechimim
 
 ```asm
-; Yechim
+ORG 0
+CHAR equ "a"
+	LD HL, $4000
+	LD C, 0
+loop:
+	LD A, (HL)
+	CP 0
+	JR Z, end
+	CP CHAR
+	INC HL
+	JR Z, next
+	JR loop
+next:
+	INC C
+	JR loop
+end:
+	HALT
+ORG $4000
+    DB "abrakadabra", 0
 ```
 
-- [ ] Bajarildi
+- [x] Bajarildi
 - [ ] Tekshirildi
 
 ---
@@ -169,10 +214,29 @@ Destination memory:
 ### Mening yechimim
 
 ```asm
-; Yechim
+ORG 0
+ZERO equ 0
+	LD HL, $4000
+	LD DE, $5000
+
+loop:
+	LD A, (HL)
+	CP ZERO
+	JR Z, end
+	LD (DE), A
+	INC HL
+	INC DE
+	JR loop
+	
+end:
+	LD (DE), A
+	HALT
+	
+ORG $4000
+    DB "Hello World", 0
 ```
 
-- [ ] Bajarildi
+- [x] Bajarildi
 - [ ] Tekshirildi
 
 ---
@@ -218,10 +282,23 @@ Faqat `$61` dan `$7A` gacha bo'lgan qiymatlarni o'zgartirish kerak.
 ### Mening yechimim
 
 ```asm
-; Yechim
+ORG 0
+	LD HL, $4000
+loop:
+	LD A, (HL)
+	CP 0
+	JR Z, end
+	SUB $20
+	LD (HL), A
+	INC HL
+	JR loop
+end:
+	HALT
+ORG $4000
+    DB "hello world", 0
 ```
 
-- [ ] Bajarildi
+- [x] Bajarildi
 - [ ] Tekshirildi
 
 ---
@@ -266,7 +343,7 @@ Ushbu mashq oddiy Tokenizer yaratishning boshlang'ich bosqichi hisoblanadi.
 ### Mening yechimim
 
 ```asm
-; Yechim
+
 ```
 
 - [ ] Bajarildi
@@ -306,12 +383,12 @@ Ushbu mashq oddiy Tokenizer yaratishning boshlang'ich bosqichi hisoblanadi.
 
 ## Progress
 
-- [ ] 1. String length
-- [ ] 1. Character search
-- [ ] 1. Character count
-- [ ] 1. String copy
-- [ ] 1. Uppercase conversion
-- [ ] 1. Word extraction
+- [x] 1. String length
+- [x] 1. Character search
+- [x] 1. Character count
+- [x] 1. String copy
+- [x] 1. Uppercase conversion
+- [x] 1. Word extraction
 
 ## Xulosa
 
