@@ -143,3 +143,33 @@ Oldingi suhbatda Price - 24112026.xlsx asosida tuzilgan savat. Har bir modeldan 
 MCU, xotira, display va I2C modullari bu hisobga kirmaydi.
 
 Tavsiflar umumiy IC funksiyalariga asoslangan; aniq ishlab chiqaruvchi datasheetlari tekshirilmagan. AC seriyasi odatda tezroq va kuchliroq chiqishga ega, breadboardda signal yaxlitligiga e’tibor kerak.
+
+## Buzzer va piezo
+
+Oldingi suhbatdagi narxlar; Excel qayta tekshirilmagan. Har biridan 10 dona.
+
+| Model | Tavsifi | Dona narxi | Miqdor | Jami |
+|---|---|---:|---:|---:|
+| Passive 3–5 V, 9×5 mm, 16 Ω | Tashqi generator va driver | 1500 | 10 | 15000 |
+| MLT-9032 SMD, 3 V | Passive buzzer | 4000 | 10 | 40000 |
+| Passive 5 V, 12×9 mm | Raz’yomli, tashqi generator | 1500 | 10 | 15000 |
+| AC12085, 3–12 V, 16 Ω | Passive elektromagnit buzzer; tranzistorli driver | 1300 | 10 | 13000 |
+| Passive buzzer modul | PWM orqali ton | 5000 | 10 | 50000 |
+| Active 3 V, 12×9 mm | Ichki generator | 2000 | 10 | 20000 |
+| Active 5 V, 12×9 mm, 2300 Hz | DC bilan ovoz | 2000 | 10 | 20000 |
+| Active 5 V, uzun oyoqli | Ichki generator | 2500 | 10 | 25000 |
+| Active 12 V, 12×6.5 mm | DC indikator | 2000 | 10 | 20000 |
+| Active 12 V, 12×9 mm | DC indikator | 2500 | 10 | 25000 |
+| SFM-27, 3–24 V | Baland ovozli active buzzer | 7000 | 10 | 70000 |
+| Active buzzer modul | Signal indikatori | 5000 | 10 | 50000 |
+| Piezo disk 12 mm | Piezoelektrik disk; ovoz va vibratsiya sensori | 1000 | 10 | 10000 |
+| Piezo disk 15 mm | Piezoelektrik disk; ovoz va vibratsiya sensori | 1000 | 10 | 10000 |
+| Piezo disk 18 mm | Piezoelektrik disk; ovoz va vibratsiya sensori | 1000 | 10 | 10000 |
+| Piezo disk 20 mm | Piezoelektrik disk; ovoz va vibratsiya sensori | 1000 | 10 | 10000 |
+| Piezo disk 35 mm | Piezoelektrik disk; ovoz va vibratsiya sensori | 3000 | 10 | 30000 |
+| Noma’lum turdagi buzzer | Turi sotuvchidan aniqlanadi | 5000 | 10 | 50000 |
+| **Jami** | | | 180 | **483000** |
+
+Passive buzzer tashqi o‘zgaruvchan signal talab qiladi; active buzzer ichki generatorga ega. Piezo disk kuchlanish ta’sirida egiladi, tebranishda ovoz chiqaradi va mexanik zarbada kuchlanish hosil qiladi. Past qarshilikli buzzerlarni GPIO ga bevosita ulamaslik, driver ishlatish kerak. Piezo sensor uchun kirish himoyasi kerak.
+
+**Logic IC + buzzer va piezo: 84 xil, 840 dona, 3776000 so‘m.**
